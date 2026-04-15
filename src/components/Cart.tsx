@@ -1,7 +1,10 @@
 import React from "react";
+import { useSelector } from "react-redux";
 
-function Cart({ count = 0 }: { count: number }) {
-  console.log("Cart count component", count);
+function Cart() {
+  const count = useSelector((store) => store.cart.cart_count);
+
+  console.log("Cart count", count);
 
   return (
     <div className="cart_btn">

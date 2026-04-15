@@ -1,11 +1,5 @@
-import {
-  useState,
-  createContext,
-  type ReactNode,
-  useEffect,
-  useContext,
-} from "react";
-import { CartContext } from "./CartContext";
+import { useState, createContext, type ReactNode, useEffect } from "react";
+import { useSelector } from "react-redux";
 
 interface BillingContextI {
   subTotal: number;
@@ -17,7 +11,7 @@ export default function BillingContextProvider({
 }: {
   children: ReactNode;
 }) {
-  const { cart } = useContext(CartContext);
+  const cart = useSelector((store) => store.cart.cart_list);
   const [subTotal, setSubTotal] = useState<number>(0);
   const [grandTotal, setGrandTotal] = useState<number>(0);
 
