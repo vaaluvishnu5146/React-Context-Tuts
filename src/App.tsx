@@ -1,23 +1,30 @@
-import Products from "./components/Product";
-import "./App.css";
-import "./style.css";
-import { useEffect } from "react";
-import { useDispatch } from "react-redux";
-import {
-  asyncDummyThunk,
-  asyncFetchOnlineProducts,
-} from "./redux/slice/onlineproducts";
+import { useGetTodoQuery, useGetTodosQuery } from "./RTKQuery";
 
 function App() {
-  const dispatcher = useDispatch();
-  useEffect(() => {
-    dispatcher(asyncFetchOnlineProducts({}));
-    dispatcher(asyncDummyThunk({ id: 100 }));
-  }, []);
+  const {
+    data: todos,
+    error: todosError,
+    isLoading: todosLoading,
+  } = useGetTodosQuery("");
+  // const {
+  //   data: todo,
+  //   error: todoError,
+  //   isLoading: todoLoading,
+  // } = useGetTodoQuery(1);
+
   return (
     <>
       <section id="center">
-        <Products />
+        {todosLoading ? (
+          <p>Loading...</p>
+        ) : (
+          <ul>
+            {todos?.map((todo, i) => (
+              <li key={`${i}-${todo.title}`}>{todo.title}</li>
+            ))}
+          </ul>
+        )}
+        {todosError && <p>{JSON.stringify(todosError)}</p>}
       </section>
     </>
   );
