@@ -13,6 +13,7 @@ export interface RootReducer {
   cart: Reducer<any>;
   counter: Reducer<any>;
   billing: Reducer<any>;
+  onlineproducts: Reducer<any>;
 }
 
 export interface ProductSlice {}
